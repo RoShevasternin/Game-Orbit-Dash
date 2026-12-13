@@ -833,8 +833,10 @@ export const BARB_PATCH = Object.freeze([
     text: `const MAKERS = { inferno: barbMaker({ ribbon, gradE, glowOf, empty, chordGrad, chordU, pointGrad, LOOK_E, headBallOf, h01, TRAIL_RULES, TRAIL_MODE, TRAIL_STYLE_E }),   ${MARK}\n` },
   { file: "trails.test.mjs", anchor: '["keys", "KEYS", null, "ludovivo",', mode: "after",
     text: `  ["inferno", "INFERNO", null, "the-fabulous", "The pit lord's tail of living fire · it lashes on every beat"],   ${MARK}` },
+  // [09.12.2026] text — лише коментар BARB: після BARB у той самий рядок OWN_HUE дописують свої хвости (800 — "garland" до 1.02), і повний рядок
+  // «…"inferno"]); /* BARB */» більше не стоїть поспіль. Цей запис стенд лише ЗВІРЯЄ (у trails.test.mjs нічого не вставляє — справжній файл уже з BARB).
   { file: "trails.test.mjs", anchor: 'const OWN_HUE = new Set(["flare", "cape", "fern", "keys"]);', mode: "replace",
-    text: 'const OWN_HUE = new Set(["flare", "cape", "fern", "keys", "inferno"]);   /* [FAB-PREVIEW] BARB — обсидіан, жар, лава, горно */' },
+    text: '/* [FAB-PREVIEW] BARB — обсидіан, жар, лава, горно */' },
   { file: "trails.test.mjs", anchor: 'const dotsOf = (P) => (id === "cape" ? P.dots.filter((d) => !d.spark) : P.dots).length;', mode: "replace",
     text: 'const dotsOf = (P) => (id === "cape" || id === "inferno" ? P.dots.filter((d) => !d.spark) : P.dots).length;   /* [FAB-PREVIEW] BARB: жарини спокою — лише в грі (ART3 §6.4) */' },
   { file: "trails.test.mjs", anchor: "a.strokes.length === b.strokes.length, `прев'ю ${id}: ті самі примітиви`", mode: "replace",

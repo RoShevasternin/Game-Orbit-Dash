@@ -19,12 +19,15 @@ const MOODS = {
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (k) => 1 - Math.pow(1 - clamp(k), 3);
 
-export function mount({ root, reduced }) {
+export function mount({ root, reduced, xmas }) {
   const box = root.querySelector("#blipCv"), cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
   const hit = root.querySelector("#blipHit"), moods = [...root.querySelectorAll(".mood")];
   const st = { mood: null, face: pose("smile"), from: pose("smile"), faceAt: 0, look: [0, 0], want: [0, 0], jumpAt: -9, notes: [], blinkAt: 2, vis: true,
     t0: performance.now(), lastPointer: -9, shake: 0 };
   let ac = null;
+  // [6.0.0] Різдво (поки свято, клас .xmas): костюм гри — шапка Санти, шарф, сніжинка-супутник, сніг на тап (blip-xmas.mjs, копія прототипу)
+  let X = null, rig = null;
+  if (xmas) import("./blip-xmas.mjs").then((m) => { X = m; rig = m.makeXmasRig(); if (reduced) draw(now()); }).catch(() => {});
   const now = () => (performance.now() - st.t0) / 1000;
   function setFace(name) { st.from = curFace(now()); st.face = pose(name); st.faceAt = now(); }
   function curFace(t) { const k = clamp((t - st.faceAt) / 0.22); return k >= 1 ? st.face : mixPose(st.from, st.face, k * k * (3 - 2 * k)); }
@@ -53,6 +56,7 @@ export function mount({ root, reduced }) {
     const t = now();
     if (!reduced) st.jumpAt = t;
     beep();
+    if (rig) rig.tap(t, { r: st.r || 24, reduced });
     for (let i = 0; i < 3; i++) st.notes.push({ t: t + i * 0.08, x: (i - 1) * 0.5 + (Math.random() - 0.5) * 0.3, s: 0.8 + Math.random() * 0.4 });
     if (!st.mood) { setFace("joy"); setTimeout(() => { if (!st.mood) setFace("smile"); }, 900); }
     if (reduced) draw(now());
@@ -121,8 +125,12 @@ export function mount({ root, reduced }) {
       glow(ctx, x + Math.cos(a) * r * 1.45, y + Math.sin(a) * r * 1.45, r * 0.22, "#FFFFFF", 0.6);
       ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 1.45, y + Math.sin(a) * r * 1.45, r * 0.07, 0, Math.PI * 2); ctx.fill();
     }
+    st.r = r;
+    const P = rig ? rig.step(t, { x, y, r, sx, sy, beat: pulse, bt: t, bpm: BPM, reduced, crownA: m === "wow" ? 1 : 0, cx, restY: H * 0.66 - r * 1.02 }) : null;
+    if (P) X.xmasBack(ctx, P);
     blip(ctx, x, y, r, { face: curFace(t), look, blink, sx, sy, heart: 0.25 + 0.6 * pulse, t, dim: m === "ouch" ? 0.18 : 0,
       rim: [-40, m ? MOODS[m].rim : "#FFD27A", 0.6] });
+    if (P) X.xmasFront(ctx, P);
     if (m === "wow") crown(ctx, x + r * 0.08, y - r * 1.22 + (reduced ? 0 : Math.sin(t * 2) * r * 0.04), r * 0.95, -0.12, 1, (t * 0.5) % 1);
     if (m === "calm") {                                              // пауза — не Тиша: дві риски паузи над ним, дихають
       ctx.save(); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(t * 1.1); ctx.fillStyle = "#BFE9FF";

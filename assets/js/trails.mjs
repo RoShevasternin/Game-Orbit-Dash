@@ -76,6 +76,12 @@ const OS_FX = 2;   // вузли хвоста — r / FX_K (orbit-dash-tutorial.
 import { PRISM_DEF, prismMaker } from "./trail-chroma.mjs";
 import { MIRAGE_DEF, mirageMaker } from "./trail-abra.mjs";   // [ABRACADABRA, 25.11.2026] хвіст MIRAGE рівня ABRACADABRA (вибір власника; порт — з рівнем)   // [CHROMA, 21.11.2026] хвіст PRISM рівня CHROMA (nu-drop, debugOnly; порт — з рівнем)
 import { MESMER_DEF, MESMER, mesmerMaker } from "./trail-mesmer.mjs";   // [HYPNOTIC, 24.11.2026] легендарний хвіст MESMER рівня HYPNOTIC (DEMON; порт — з рівнем)
+import { FROST_DEF, frostMaker } from "./trail-frost.mjs";   // [ICEBREAKER, 01.12.2026] легендарний хвіст FROSTBITE рівня ICEBREAKER (DEMON; порт — з рівнем)
+import { DUNE_DEF, duneMaker } from "./trail-dune.mjs";
+import { GARLAND_DEF, garlandMaker } from "./trail-garland.mjs";   // [CHRISTMAS] [800] GARLAND — подарунок свята всім (до 1.02.2027; xmas-gift.mjs, REMOVAL.md)   // [SIROCCO, 05.12.2026] хвіст DUNE рівня SIROCCO (SPECIAL, HARD; порт — з рівнем)
+import { SWALLOW_DEF, swallowMaker } from "./trail-swallow.mjs";   // [ЩЕДРИК, 03.12.2026] ОСОБЛИВИЙ хвіст SWALLOW («ЛАСТІВКА») святкового рівня ЩЕДРИК (виняток власника 02.12; порт — з рівнем)
+import { CHAINS_DEF, chainsMaker } from "./trail-chains.mjs";   // [KRAMPUS, 05.12.2026] ОСОБЛИВИЙ хвіст CHAINS святкового рівня KRAMPUS («бос Різдва»; порт — з рівнем)   // [ЩЕДРИК, 03.12.2026] ОСОБЛИВИЙ хвіст SWALLOW («ЛАСТІВКА») святкового рівня ЩЕДРИК (виняток власника 02.12; порт — з рівнем)
+import { PING_DEF, pingMaker } from "./trail-ping.mjs";   // [SONAR, 09.12.2026] хвіст PING рівня SONAR (4★ INSANE; порт — з рівнем)
 // ================================================================ ЕФЕКТИ ЯК У ГРІ — шлейф (перенесено з JSX у v47, числа ті самі)
 
 // ABallTrail — шлейф м'яча (GameScreen: безкінечний ран і туторіал; у рівнях — свій, LEVEL_TRAIL нижче).
@@ -176,6 +182,15 @@ export const TRAILS = [
   { ...PRISM_DEF },   // [CHROMA, 21.11.2026] хвіст рівня CHROMA (робочий id nu-drop; не легендарний): RGB-примари на кожну долю, глітч у дропі
   { ...MESMER_DEF },   // [HYPNOTIC, 24.11.2026] легендарний хвіст DEMON HYPNOTIC: біла й червона нитки пружиною, гіпно-хвиля на кожну долю (trail-mesmer.mjs)
   { ...MIRAGE_DEF },   // [ABRACADABRA, 25.11.2026] хвіст рівня ABRACADABRA (HARD; не легендарний): краї стрічки — хвиля форми орбіт   // [497] за MESMER — у КІНЦІ каталогу: код орбіти RANKS лише дописується (mirage — 22, знак m)
+  { ...FROST_DEF },   // [ICEBREAKER, 01.12.2026] легендарний хвіст DEMON ICEBREAKER: ланцюг граних кристалів криги, тріщина й скалки на кожну долю, іній росте (trail-frost.mjs)   // у КІНЦІ каталогу: код орбіти RANKS лише дописується
+  { ...SWALLOW_DEF },   // [ЩЕДРИК, 03.12.2026] ОСОБЛИВИЙ хвіст святкового ЩЕДРИКА (CHRISTMAS 2026, HARD; не легендарний): стрічка синє-над-жовтим із золотою ниткою,
+                       //   пір'їнки й золоті іскорки (trail-swallow.mjs); своя секція SHOP (SPECIAL_TRAILS). У КІНЦІ каталогу: код орбіти RANKS лише дописується
+  { ...DUNE_DEF },   // [SIROCCO, 05.12.2026] хвіст рівня SIROCCO (SPECIAL, HARD; не легендарний): стрічка бурштин / охра, золота нитка, піщинки на долю. У КІНЦІ: код орбіти лише дописується
+  { ...CHAINS_DEF },   // [KRAMPUS, 05.12.2026] ОСОБЛИВИЙ хвіст святкового KRAMPUS (CHRISTMAS 2026, DEMON): ланцюг темного заліза, ланки плазом / ребром,
+                       //   розжарені біля голови, жар пробігає на долю, жаринки (trail-chains.mjs); SPECIAL_TRAILS. У КІНЦІ каталогу: код орбіти RANKS лише дописується
+  Object.assign({}, GARLAND_DEF),   // [CHRISTMAS] [800] подарунок свята (season christmas — shop.mjs isGift: не продається, без рівня, сферами не випадає). У КІНЦІ (за CHAINS): код орбіти лише дописується; Object.assign — site/build.py розбирає каталог дужками
+  { ...PING_DEF },   // [SONAR, 09.12.2026] хвіст рівня SONAR (4★ INSANE; не легендарний): фосфорний слід радара, кільце-пінг на кожну долю (сильна — подвійний),
+                     //   відмітки цілей спалахують від фронту (trail-ping.mjs); барва — м'яча. У КІНЦІ каталогу: код орбіти RANKS лише дописується
 ];
 /** [v81] Хвіст лише за кільце RANKS (FLARE — SUPERNOVA): ні ціни, ні рівня. */
 export const isPerkTrail = (t) => !!t && typeof t.perk === "string";
@@ -184,6 +199,13 @@ export const isSeasonTrail = (t) => !!t && typeof t.season === "string";
 /** 28.11.2026: відставлені хвости — з каталогу прибрано (WISP, подарунок HALLOWEEN 2026), але id лишаються в сейвах (trailsOwned) і в кодах
  *  орбіти на сервері (ranks.mjs ORB.TRAILS / ORB.RETIRED): нікому не давати, сейв не чистити — поле просто не діє. */
 export const TRAILS_RETIRED = Object.freeze(["wisp"]);
+/**
+ * [ЩЕДРИК, 03.12.2026] ОСОБЛИВІ хвости — хвіст святкового рівня за винятком власника (02.12, коло 4: «особливий хвіст рівня ЩЕДРИК — в окремій
+ * формочці в магазині»): SHOP показує їх окремою секцією з рамкою свого рівня (не в сітці EARN), RANKS / VERSUS — як решту хвостів рівнів.
+ * id → рівень (святковий, з колекції).
+ */
+export const SPECIAL_TRAILS = Object.freeze({ swallow: "shchedryk", chains: "krampus" });   // [KRAMPUS, 05.12.2026] + CHAINS («бос Різдва»)   // [634, 05.12.2026] SNOWFALL і GALE (хвости SNOWGLOBE / BLIZZARD, 631–632) прибрано — власник: хвостики цим 2 не треба, святкова тема й хвіст — потім
+export const isSpecialTrail = (t) => !!t && typeof t.id === "string" && Object.prototype.hasOwnProperty.call(SPECIAL_TRAILS, t.id) && t.level === SPECIAL_TRAILS[t.id];
 /** [v47] Хвіст, який дає рівень (перший зарахований прохід), або null. */
 export const trailOfLevel = (levelId) => (typeof levelId === "string" && TRAILS.find((t) => t.level === levelId)) || null;
 /** [v47] Опис хвоста за id, або null. */
@@ -2240,7 +2262,13 @@ const MAKERS = { inferno: barbMaker({ ribbon, gradE, glowOf, empty, chordGrad, c
   fern: makeFernE, scribble: makeScribbleE, mach: makeMachE, strum: makeStrumE, keys: makeKeysE, petal: makePetalE,   // [SUNSHINE] PETAL
   prism: prismMaker({ ribbon, chordGrad, chordU, glowOf, empty, LOOK_E, headBallOf, TRAIL_RULES }),
   mirage: mirageMaker({ ribbon, chordGrad, chordU, glowOf, empty, LOOK_E, headBallOf, TRAIL_RULES }),   // [ABRACADABRA] MIRAGE   // [CHROMA] PRISM   // [SUNSHINE] PETAL
-  mesmer: mesmerMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, headBallOf, annulusPoly, pos }) };   // [HYPNOTIC] MESMER
+  mesmer: mesmerMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, headBallOf, annulusPoly, pos }),   // [HYPNOTIC] MESMER
+  frostbite: frostMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, headBallOf, pos }),   // [ICEBREAKER] FROSTBITE
+  swallow: swallowMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, pos }),
+  dune: duneMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, pos }),
+  chains: chainsMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, pos }),
+  garland: garlandMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, pos }),
+  ping: pingMaker({ ribbon, chordGrad, chordU, empty, LOOK_E, pos, annulusPoly }) };   // [SONAR] PING   // [CHRISTMAS] [800] GARLAND   // [KRAMPUS] CHAINS   // [SIROCCO] DUNE   // [ЩЕДРИК] SWALLOW
 /**
  * [v102] Кадр вигляду рівня: той самий trailFrame з вузлами, радіуси яких ×zs, і зумом z / zs (zs = max(1, z)); env — ENDLESS_ENV. Довжина,
  * обрізка LEN_MAX / z, ok, f, час і сітки — ті самі, що в кадрі F; розміри стилю в ньому — одиниці екрана (до зуму 1 — поля). Кешується на F.

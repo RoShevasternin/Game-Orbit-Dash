@@ -57,7 +57,7 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--player
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="upd">Orbit Dash · com.lewydo.orbitdash · Last updated 2026-11-28</p>
+<p class="upd">Orbit Dash · com.lewydo.orbitdash · Last updated 2026-12-03</p>
 
 <h2>Who we are</h2>
 <p>Orbit Dash is made by <b>Lewydo</b>, a two-person independent game studio from Ukraine (Vlad and Lilya).
@@ -224,7 +224,10 @@ below (one policy, a separate section per platform).</p>
 <h2 id="android">The Android app</h2>
 <p>You do not need an account to play, and the app does not ask for your name, e-mail, photos, contacts, files
 or location. Your saved game — scores, gems, skins, upgrades, daily missions, level progress — is stored on your
-device; we see none of it unless you join RANKS, which sends your records and your orb from it. The app contacts our own server only for RANKS: it downloads the public boards when you
+device. If you are signed in to Google Play Games, the game also keeps a copy of it in your Google account with Google Play Games
+Saved Games (a hidden folder of the game in your Google Drive storage), so it comes back on a new phone or after you reinstall the
+game. We cannot see that copy; Google keeps it under its own privacy policy. We see none of your saved game unless you join RANKS,
+which sends your records and your orb from it. The app contacts our own server only for RANKS: it downloads the public boards when you
 open them and, about once a day in the background, a short summary of them, even if you never open RANKS. The summary
 it asks for is the world's and that of the country your phone's region and language settings suggest (or the one shown
 on the JOIN RANKS screen, once you have opened it) — that country is
@@ -245,12 +248,13 @@ privacy policy, and each may process a device or advertising identifier.</p>
 <tr><td>Google AdMob</td><td>Shows the ads that keep the game free: a banner, rewarded ads you choose to watch, and an ad when you open the game or come back to it. Uses the advertising ID to limit repeats and measure ads.</td><td><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google</a></td></tr>
 <tr><td>Google&nbsp;AdMob&nbsp;/&nbsp;UMP</td><td>In the EEA, the UK and Switzerland, shows the consent form before personalised ads and records your answer.</td><td><a href="https://support.google.com/admob/answer/10113005" target="_blank" rel="noopener">Consent</a></td></tr>
 <tr><td>Unity Ads (via AdMob mediation)</td><td>One of the ad networks AdMob asks for an ad, so the same banner and rewarded ads can come from Unity. It follows your answer in the consent form and uses the advertising ID like AdMob.</td><td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity</a></td></tr>
-<tr><td>Firebase Analytics</td><td>Gameplay events — a run started or ended (with its score, gems and sparks, whether it was a new best, and the range your best score falls in), a level finished, a screen opened — and how RANKS is used: RANKS opened, joined or a profile deleted, a report sent and its kind (name or score), an orb or anthem chosen. In VERSUS, it counts opening it, how you entered a race (with friends, a random opponent, a code, a link, bots or offline) and how it ended for you (won, podium, lost, draw or left) — never names, room codes or player IDs. Also a tap on SHARE THE GAME, though not whether you sent anything (the share sheet is your phone's), and the label on the Google Play link you installed from, if it had one: Firebase reads it from Google Play's install referrer, and it says where the link was published, such as a video or the share button, not who you are. From version 4.0.0 also when the privacy questions were shown and how you answered them (the consent form and, on iPhone, Apple's tracking question), as events and as two properties of your installation, so we can see whether asking at a better moment works. This shows us which parts of the game work and where new players come from. Events are linked to random IDs of your installation, not to your RANKS profile; your RANKS nickname, country and account identifiers, and the players you report, are never sent.</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
+<tr><td>Firebase Analytics</td><td>Gameplay events — a run started or ended (with its score, gems and sparks, whether it was a new best, the range your best score falls in, and from version 6.0.0 also its longest combo, how many PULSE targets appeared and how many you took, the most rings you reached and the seconds you spent on four rings), a level finished, a screen opened — and how RANKS is used: RANKS opened, joined or a profile deleted, a report sent and its kind (name or score), an orb or anthem chosen. In VERSUS, it counts opening it, how you entered a race (with friends, a random opponent, a code, a link, bots or offline) and how it ended for you (won, podium, lost, draw or left) — never names, room codes or player IDs. Also a tap on SHARE THE GAME, though not whether you sent anything (the share sheet is your phone's), and the label on the Google Play link you installed from, if it had one: Firebase reads it from Google Play's install referrer, and it says where the link was published, such as a video or the share button, not who you are. From version 4.0.0 also when the privacy questions were shown and how you answered them (the consent form and, on iPhone, Apple's tracking question), as events and as two properties of your installation, so we can see whether asking at a better moment works. This shows us which parts of the game work and where new players come from. Events are linked to random IDs of your installation, not to your RANKS profile; your RANKS nickname, country and account identifiers, and the players you report, are never sent.</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr id="unity-bigquery"><td>Unity (Google BigQuery export)</td><td>Since 19 October 2026, Firebase also sends a copy of the Android app's Firebase Analytics events (the row above) to Google BigQuery in a Google Cloud project run by Unity Technologies (region: United States) — continuously, and with the advertising ID when the app collects it. This link was set up from Unity's dashboard; Unity Ads is one of the ad networks in our AdMob mediation (see the Unity Ads row). Unity processes this copy under its own privacy policy. The iPhone app, this website and the browser version are not included.</td><td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity</a></td></tr>
 <tr><td>Firebase Crashlytics</td><td>Crash and error reports: what broke, on which device and Android version, the screen, game mode, level and attempt you were on, and a short list of what happened just before it — the names of the latest Firebase Analytics events, plus two notes kept only here, with their details: a level continued with a revive (which attempt, how many revives and from how far into the level) and a reward doubled (where, and the gems added).</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Firebase Remote Config</td><td>Lets us change settings (such as how often ads appear) without shipping an update.</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Firebase Cloud Messaging</td><td>Optional notifications. Android asks for your permission first, and the game works fully without it. If you leave your own VERSUS room open, the game gives the push token to our race server, only so that it can tell you when someone joins (see <a href="#versus">VERSUS live races</a>).</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Google Play Games</td><td>Leaderboards. Only if you sign in — then your Play Games profile name and your score appear in the public ranking. RANKS also uses your Play Games sign-in to confirm who you are, and its name can be your RANKS nickname (see <a href="#ranks">RANKS in the app</a>).</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a></td></tr>
+<tr><td>Google Play Games — Saved Games</td><td>A copy of your saved game in your Google account, only if you are signed in to Play Games, so your progress comes back on a new phone. Delete it together with your Play Games data in your Google account settings.</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a></td></tr>
 <tr><td>Firebase App Check (Play&nbsp;Integrity)</td><td>Only when the game talks to the RANKS server: checks that requests come from the genuine app on a real device, to keep the boards fair.</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Google Play Billing</td><td>Handles in-app purchases (Remove Ads). Payment details go to Google; we never see your card.</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a></td></tr>
 <tr><td>Google Play In-App Review</td><td>Shows the Play Store's own rating prompt inside the game.</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a></td></tr>
@@ -264,7 +268,7 @@ privacy policy, and each may process a device or advertising identifier.</p>
 
 
 <h2 id="iphone">The iPhone app</h2>
-<p>The iPhone app works the same way: no account, and your saved game stays on your device (joining RANKS sends your records from it, as on Android). It contains fewer
+<p>The iPhone app works the same way: no account. Your saved game is stored on your device (joining RANKS sends your records from it, as on Android) and, if iCloud is on for your Apple Account, a copy is kept in your iCloud (iCloud key-value storage), so it comes back on a new iPhone. We cannot see that copy; Apple keeps it under its own privacy policy. You can turn it off in Settings › your name › iCloud. It contains fewer
 third-party services than the Android app:</p>
 
 <table>
@@ -277,6 +281,7 @@ third-party services than the Android app:</p>
 <tr><td>Firebase Crashlytics</td><td>Crash and error reports: what broke, on which device and iOS version, and the screen, game mode and level you were on, with the names of the latest Firebase Analytics events, as in the Android app.</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Firebase Cloud Messaging</td><td>Optional notifications. iOS asks for your permission first, and the game works fully without it. To deliver them, your iPhone gets a push token from Apple and Firebase, and the app subscribes it to general topics (your language and time zone). If you leave your own VERSUS room open, the game gives the push token to our race server, only so that it can tell you when someone joins (see <a href="#versus">VERSUS live races</a>).</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>Game Center (Apple)</td><td>Leaderboards. Only if you are signed in to Game Center on your iPhone (when the game starts, it may show Apple's sign-in window) — then your Game Center name and your scores appear in the game's public Game Center leaderboards, whether or not you join RANKS. RANKS also uses your Game Center sign-in to confirm who you are, and its name can be your RANKS nickname (see <a href="#ranks">RANKS in the app</a>).</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a></td></tr>
+<tr><td>iCloud (Apple)</td><td>A copy of your saved game in your iCloud key-value storage, only if iCloud is on, so your progress comes back on a new iPhone. Turn it off in Settings › your name › iCloud.</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a></td></tr>
 <tr><td>App Attest / DeviceCheck (Apple) with Firebase App Check</td><td>Only when the game talks to the RANKS server: checks that requests come from the genuine app on a real device, to keep the boards fair.</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a> · <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a></td></tr>
 <tr><td>App Store purchases (Apple)</td><td>Handles the in-app purchase (Remove Ads) and Restore Purchases. Payment goes to Apple; we never see your card or Apple ID.</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a></td></tr>
 </tbody>
@@ -422,7 +427,7 @@ after you delete it, and the clean-up itself can take up to another day.</li>
 <li><b>Kept longer:</b> automatic moderation records that mention the profile expire after 90 days; server request logs
 from before 26 October 2026 (18:00 UTC) expire after 30 days, by 26 November 2026; if the profile was blocked for cheating, the one-way account code
 is kept to stop the same account from coming back.</li>
-<li><b>Not affected:</b> your game progress on your device, and your Google Play Games or Game Center account, which
+<li><b>Not affected:</b> your game progress on your device and its cloud copy, and your Google Play Games or Game Center account, which
 Google and Apple manage.</li>
 </ul>
 
@@ -508,6 +513,7 @@ ad personalisation there. In the EEA, the UK and Switzerland you can reopen the 
 Settings and change your answer at any time. The one-time <b>Remove Ads</b> purchase turns off the banner and
 the ads on opening the game; rewarded ads stay, and you only see them when you choose to.</li>
 <li><b>Notifications and vibration:</b> off in the system settings and in the game.</li>
+<li><b>Cloud copy of your saved game:</b> do not sign in to Play Games (Android), or turn off iCloud for the game (iPhone: Settings → your name → iCloud); the game then keeps your progress only on your device.</li>
 <li><b>Leaderboards:</b> do not sign in to Play Games (Android) or Game Center (iPhone: Settings → Game Center), and your
 scores stay off their leaderboards. RANKS adds you by itself — the app from version 2.3.0 and the browser version since 1 November
 2026 after your first counted run; to stay off, <a href="#delete-ranks">delete your profile</a> with
@@ -545,7 +551,8 @@ for 30 days (see <a href="#versus">VERSUS live races</a> and <a href="#versus-st
 Firebase / Google Analytics project: analytics events (from the app and, if you allowed it, from this website) for
 2 months, the random analytics ID up to 14 months after the last activity, crash reports for a shorter time; TikTok keeps
 attribution data under its own policy. Your game progress stays on your device for as long as the app or the
-browser data is there.</p>
+browser data is there, and its cloud copy (Google Play Games Saved Games or iCloud) until you delete it there: delete your Google
+Play Games data, or turn off iCloud for the game.</p>
 
 <h2>Your rights</h2>
 <p>Depending on where you live (for example under the GDPR in the EEA/UK, or the CCPA/CPRA in California) you may
